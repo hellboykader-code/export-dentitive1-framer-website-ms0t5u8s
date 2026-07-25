@@ -1,0 +1,15 @@
+/* Dentitive — masquage sections interdites (avis, FAQ) + promo Framer.
+   Règle projet : pas de témoignages, pas de FAQ. CSS !important survit à l'hydratation. */
+[data-framer-name="Testimonial section"],
+[data-framer-name="Review"],
+[data-framer-name="Review with Name"],
+[data-framer-name="FAQ "],
+[data-framer-name="FAQ section"]{
+  display:none !important;
+}
+a[href*="framer.com"],
+a[href*="framer.link"],
+a[href*="framer.website"],
+a[href*="rade"]{
+  display:none !important;
+}
