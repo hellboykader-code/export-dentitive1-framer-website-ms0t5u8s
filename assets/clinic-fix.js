@@ -1,7 +1,31 @@
-/* Dentitive — post-hydratation : masquer avis + FAQ + promo (filet JS). */
+/* Dentitive — post-hydratation : masquer avis + FAQ + Avantages + promo, nav FR. */
 (function(){
-  var HIDE=['Testimonial section','Review','Review with Name','FAQ ','FAQ section'];
+  var HIDE=['Testimonial section','Review','Review with Name','FAQ ','FAQ section','Avantages'];
+  function injectCSS(){
+    if(document.getElementById('dentitive-fix-css')) return;
+    var css=HIDE.map(function(n){return '[data-framer-name="'+n+'"]{display:none !important}';}).join('')
+      +'[data-framer-name*="Testimonial"]{display:none !important}[data-framer-name*="Review"]{display:none !important}';
+    var st=document.createElement('style'); st.id='dentitive-fix-css'; st.textContent=css;
+    (document.head||document.documentElement).appendChild(st);
+  }
+  function setTxt(el,val){
+    var walk=function(n){for(var i=0;i<n.childNodes.length;i++){var c=n.childNodes[i];
+      if(c.nodeType===3&&c.nodeValue&&c.nodeValue.trim()){c.nodeValue=val;
+        for(var j=i+1;j<n.childNodes.length;j++){var d=n.childNodes[j];if(d.nodeType===3&&d.nodeValue&&d.nodeValue.trim())d.nodeValue='';}
+        return true;}
+      if(c.nodeType===1&&walk(c))return true;}return false;};
+    if(!walk(el)) el.textContent=val;
+  }
+  var NAV={'About':'À propos','Team':'Équipe'};
+  function fixNav(){
+    document.querySelectorAll('nav a, header a, [data-framer-name*="Nav"] a, [data-framer-name*="Menu"] a, [data-framer-name*="Header"] a').forEach(function(a){
+      var t=(a.textContent||'').replace(/\s+/g,' ').trim(); var h=a.getAttribute('href')||'';
+      if(t==='Avantages'||t==='Témoignages'||t==='Testimonials'||/#avantages|#testim|#avis/i.test(h)){ (a.closest('li')||a).style.display='none'; a.style.display='none'; return; }
+      if(NAV[t]){ setTxt(a,NAV[t]); }
+    });
+  }
   function hide(){
+    injectCSS(); fixNav();
     HIDE.forEach(function(n){
       document.querySelectorAll('[data-framer-name="'+n+'"]').forEach(function(el){ el.style.display='none'; });
     });
